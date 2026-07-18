@@ -1,0 +1,212 @@
+{
+  "$defs": {
+    "ComputationMode": {
+      "description": "How completely a result represents its declared population.",
+      "enum": [
+        "exact",
+        "sampled",
+        "approximate"
+      ],
+      "title": "ComputationMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One deterministic result with scope and limitations.",
+  "properties": {
+    "assumptions": {
+      "default": [],
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "computation_mode": {
+      "$ref": "#/$defs/ComputationMode"
+    },
+    "contract_name": {
+      "const": "Evidence",
+      "default": "Evidence",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "evidence_id": {
+      "format": "uuid",
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "method_version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "metric_or_test": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Metric Or Test",
+      "type": "string"
+    },
+    "population_size": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Population Size"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "sample_size": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sample Size"
+    },
+    "scope": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Scope",
+      "type": "string"
+    },
+    "value": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "run_id",
+    "method_version",
+    "evidence_id",
+    "scope",
+    "metric_or_test",
+    "value",
+    "computation_mode"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

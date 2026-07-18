@@ -1,6 +1,6 @@
 ---
 title: Setnostic Core Dependency Policy
-status: proposed
+status: active
 owner: Core maintainers
 version: 1.0.0
 last_reviewed: 2026-07-18
@@ -14,9 +14,9 @@ requirements:
 
 Setnostic Core keeps runtime dependencies especially small because it is public, embedded by the private platform, used in scientific validation, and expected to produce reproducible artefacts.
 
-## Foundation proposal
+## Approved foundation
 
-The Phase 0 runtime proposal contains only Pydantic for typed contracts and JSON Schema for independent schema validation. Ruff, mypy, pytest, pytest-cov, Hypothesis, pip-audit, Bandit, uv, and Hatchling are development/build tools rather than core scientific runtime behavior.
+H-02A was approved by the founder on 2026-07-18. The Phase 0 runtime contains only Pydantic for typed contracts and JSON Schema for independent schema validation. Ruff, mypy, pytest, pytest-cov, Hypothesis, pip-audit, Bandit, uv, and Hatchling are development/build tools rather than core scientific runtime behavior.
 
 Polars, DuckDB, Arrow, NumPy, SciPy, statistical packages, scikit-learn, model families, Optuna, explainability packages, and serialization runtimes require later milestone-specific approval and benchmark evidence.
 

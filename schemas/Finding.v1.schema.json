@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "Severity": {
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A conclusion that remains linked to its deterministic evidence.",
+  "properties": {
+    "actionable": {
+      "title": "Actionable",
+      "type": "boolean"
+    },
+    "contract_name": {
+      "const": "Finding",
+      "default": "Finding",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "format": "uuid",
+        "type": "string"
+      },
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "finding_id": {
+      "format": "uuid",
+      "title": "Finding Id",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "maxLength": 255,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "method_version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "title_key": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Title Key",
+      "type": "string"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "run_id",
+    "method_version",
+    "finding_id",
+    "severity",
+    "title_key",
+    "evidence_ids",
+    "actionable"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

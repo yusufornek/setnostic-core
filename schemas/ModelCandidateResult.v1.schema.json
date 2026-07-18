@@ -1,0 +1,292 @@
+{
+  "$defs": {
+    "CandidateStatus": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "cancelled"
+      ],
+      "title": "CandidateStatus",
+      "type": "string"
+    },
+    "ComputationMode": {
+      "description": "How completely a result represents its declared population.",
+      "enum": [
+        "exact",
+        "sampled",
+        "approximate"
+      ],
+      "title": "ComputationMode",
+      "type": "string"
+    },
+    "ConfidenceInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_name": {
+          "const": "ConfidenceInterval",
+          "default": "ConfidenceInterval",
+          "title": "Contract Name",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "level": {
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Level",
+          "type": "number"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "number"
+        },
+        "method": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "producer": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Producer",
+          "type": "string"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "producer",
+        "created_at",
+        "correlation_id",
+        "level",
+        "lower",
+        "upper",
+        "method"
+      ],
+      "title": "ConfidenceInterval",
+      "type": "object"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "description": "A versioned metric value with direction and optional uncertainty.",
+      "properties": {
+        "computation_mode": {
+          "$ref": "#/$defs/ComputationMode"
+        },
+        "confidence_interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConfidenceInterval"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "contract_name": {
+          "const": "MetricResult",
+          "default": "MetricResult",
+          "title": "Contract Name",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "dataset_id": {
+          "format": "uuid",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "dataset_version_id": {
+          "format": "uuid",
+          "title": "Dataset Version Id",
+          "type": "string"
+        },
+        "higher_is_better": {
+          "title": "Higher Is Better",
+          "type": "boolean"
+        },
+        "method_version": {
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+          "title": "Method Version",
+          "type": "string"
+        },
+        "metric_name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Metric Name",
+          "type": "string"
+        },
+        "producer": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Producer",
+          "type": "string"
+        },
+        "run_id": {
+          "format": "uuid",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "producer",
+        "created_at",
+        "correlation_id",
+        "dataset_id",
+        "dataset_version_id",
+        "run_id",
+        "method_version",
+        "metric_name",
+        "value",
+        "higher_is_better",
+        "computation_mode"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Comparable outcome for one model family/configuration.",
+  "properties": {
+    "candidate_id": {
+      "format": "uuid",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "contract_name": {
+      "const": "ModelCandidateResult",
+      "default": "ModelCandidateResult",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "failure_code": {
+      "anyOf": [
+        {
+          "maxLength": 255,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Code"
+    },
+    "fit_duration_ms": {
+      "minimum": 0,
+      "title": "Fit Duration Ms",
+      "type": "integer"
+    },
+    "method_version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "metrics": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "model_family": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Model Family",
+      "type": "string"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/CandidateStatus"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "run_id",
+    "method_version",
+    "candidate_id",
+    "model_family",
+    "status",
+    "fit_duration_ms"
+  ],
+  "title": "ModelCandidateResult",
+  "type": "object"
+}

@@ -1,0 +1,154 @@
+{
+  "$defs": {
+    "ArtifactEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "format": "uuid",
+          "title": "Artifact Id",
+          "type": "string"
+        },
+        "content_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Sha256",
+          "type": "string"
+        },
+        "content_type": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Content Type",
+          "type": "string"
+        },
+        "contract_name": {
+          "const": "ArtifactEntry",
+          "default": "ArtifactEntry",
+          "title": "Contract Name",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "logical_path": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Logical Path",
+          "type": "string"
+        },
+        "producer": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Producer",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "producer",
+        "created_at",
+        "correlation_id",
+        "artifact_id",
+        "kind",
+        "logical_path",
+        "content_type",
+        "content_sha256",
+        "size_bytes"
+      ],
+      "title": "ArtifactEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Content-addressed list of run outputs, independent of storage provider.",
+  "properties": {
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ArtifactEntry"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "contract_name": {
+      "const": "ArtifactManifest",
+      "default": "ArtifactManifest",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "method_version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "run_id",
+    "method_version",
+    "artifacts"
+  ],
+  "title": "ArtifactManifest",
+  "type": "object"
+}

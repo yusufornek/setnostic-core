@@ -1,0 +1,156 @@
+{
+  "$defs": {
+    "SchemaColumn": {
+      "additionalProperties": false,
+      "description": "One proposed column interpretation with explicit uncertainty.",
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "contract_name": {
+          "const": "SchemaColumn",
+          "default": "SchemaColumn",
+          "title": "Contract Name",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "logical_type": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Logical Type",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "nullable": {
+          "title": "Nullable",
+          "type": "boolean"
+        },
+        "producer": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Producer",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "feature",
+            "target",
+            "identifier",
+            "ignored",
+            "unknown"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "producer",
+        "created_at",
+        "correlation_id",
+        "name",
+        "logical_type",
+        "nullable",
+        "role",
+        "confidence"
+      ],
+      "title": "SchemaColumn",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Reviewable, non-authoritative schema proposal.",
+  "properties": {
+    "columns": {
+      "items": {
+        "$ref": "#/$defs/SchemaColumn"
+      },
+      "title": "Columns",
+      "type": "array"
+    },
+    "contract_name": {
+      "const": "SchemaProposal",
+      "default": "SchemaProposal",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "requires_user_confirmation": {
+      "default": true,
+      "title": "Requires User Confirmation",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "columns"
+  ],
+  "title": "SchemaProposal",
+  "type": "object"
+}

@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "ComputationMode": {
+      "description": "How completely a result represents its declared population.",
+      "enum": [
+        "exact",
+        "sampled",
+        "approximate"
+      ],
+      "title": "ComputationMode",
+      "type": "string"
+    },
+    "ConfidenceInterval": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_name": {
+          "const": "ConfidenceInterval",
+          "default": "ConfidenceInterval",
+          "title": "Contract Name",
+          "type": "string"
+        },
+        "contract_version": {
+          "default": "1.0.0",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "correlation_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "level": {
+          "exclusiveMaximum": 1.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Level",
+          "type": "number"
+        },
+        "lower": {
+          "title": "Lower",
+          "type": "number"
+        },
+        "method": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "producer": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Producer",
+          "type": "string"
+        },
+        "upper": {
+          "title": "Upper",
+          "type": "number"
+        }
+      },
+      "required": [
+        "producer",
+        "created_at",
+        "correlation_id",
+        "level",
+        "lower",
+        "upper",
+        "method"
+      ],
+      "title": "ConfidenceInterval",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A versioned metric value with direction and optional uncertainty.",
+  "properties": {
+    "computation_mode": {
+      "$ref": "#/$defs/ComputationMode"
+    },
+    "confidence_interval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfidenceInterval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "contract_name": {
+      "const": "MetricResult",
+      "default": "MetricResult",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "higher_is_better": {
+      "title": "Higher Is Better",
+      "type": "boolean"
+    },
+    "method_version": {
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Method Version",
+      "type": "string"
+    },
+    "metric_name": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Metric Name",
+      "type": "string"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "value": {
+      "title": "Value",
+      "type": "number"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "run_id",
+    "method_version",
+    "metric_name",
+    "value",
+    "higher_is_better",
+    "computation_mode"
+  ],
+  "title": "MetricResult",
+  "type": "object"
+}

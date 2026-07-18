@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "ProblemType": {
+      "enum": [
+        "classification",
+        "regression"
+      ],
+      "title": "ProblemType",
+      "type": "string"
+    },
+    "RunMode": {
+      "enum": [
+        "quick",
+        "balanced"
+      ],
+      "title": "RunMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Frozen scientific inputs needed to reproduce one bounded run.",
+  "properties": {
+    "contract_name": {
+      "const": "RunConfiguration",
+      "default": "RunConfiguration",
+      "title": "Contract Name",
+      "type": "string"
+    },
+    "contract_version": {
+      "default": "1.0.0",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "correlation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$",
+      "title": "Correlation Id",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "dataset_id": {
+      "format": "uuid",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version_id": {
+      "format": "uuid",
+      "title": "Dataset Version Id",
+      "type": "string"
+    },
+    "holdout_fraction": {
+      "exclusiveMaximum": 0.5,
+      "exclusiveMinimum": 0.0,
+      "title": "Holdout Fraction",
+      "type": "number"
+    },
+    "mode": {
+      "$ref": "#/$defs/RunMode"
+    },
+    "problem_type": {
+      "$ref": "#/$defs/ProblemType"
+    },
+    "producer": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Producer",
+      "type": "string"
+    },
+    "random_seed": {
+      "maximum": 4294967295,
+      "minimum": 0,
+      "title": "Random Seed",
+      "type": "integer"
+    },
+    "run_id": {
+      "format": "uuid",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "target_column": {
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Target Column",
+      "type": "string"
+    },
+    "time_budget_seconds": {
+      "exclusiveMinimum": 0,
+      "maximum": 86400,
+      "title": "Time Budget Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "producer",
+    "created_at",
+    "correlation_id",
+    "dataset_id",
+    "dataset_version_id",
+    "run_id",
+    "problem_type",
+    "target_column",
+    "mode",
+    "random_seed",
+    "holdout_fraction",
+    "time_budget_seconds"
+  ],
+  "title": "RunConfiguration",
+  "type": "object"
+}
